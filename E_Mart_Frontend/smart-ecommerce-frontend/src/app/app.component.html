@@ -1,0 +1,5 @@
+<app-header></app-header>
+<div [style.margin-top]="shouldShowHeader() ? '56px' : '0'" style="min-height: 100vh; display: flex; flex-direction: column;">
+  <router-outlet></router-outlet>
+  <app-footer *ngIf="shouldShowHeader()"></app-footer>
+</div>

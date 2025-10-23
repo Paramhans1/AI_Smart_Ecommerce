@@ -1,0 +1,69 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="text-center">Register</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                [(ngModel)]="registerRequest.username" 
+                name="username" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                [(ngModel)]="registerRequest.email" 
+                name="email" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                [(ngModel)]="registerRequest.password" 
+                name="password" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="role" class="form-label">Role</label>
+              <select 
+                class="form-control" 
+                id="role" 
+                [(ngModel)]="registerRequest.role" 
+                name="role" 
+                required>
+                <option value="ADMIN">Admin</option>
+                <option value="CUSTOMER">Customer</option>
+              </select>
+            </div>
+            <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+            <div class="alert alert-success" *ngIf="success">{{ success }}</div>
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100" 
+              [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Registering...' : 'Register' }}
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <a routerLink="/login">Already have an account? Login here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

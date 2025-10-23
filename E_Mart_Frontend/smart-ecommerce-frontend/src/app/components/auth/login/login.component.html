@@ -1,0 +1,46 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="text-center">Smart E-Commerce Login</h3>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                [(ngModel)]="loginRequest.username" 
+                name="username" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input 
+                type="password" 
+                class="form-control" 
+                id="password" 
+                [(ngModel)]="loginRequest.password" 
+                name="password" 
+                required>
+            </div>
+            <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+            <button 
+              type="submit" 
+              class="btn btn-primary w-100" 
+              [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Logging in...' : 'Login' }}
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <a routerLink="/register">Don't have an account? Register here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

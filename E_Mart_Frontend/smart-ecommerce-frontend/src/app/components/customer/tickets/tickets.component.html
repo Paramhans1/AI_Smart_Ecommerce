@@ -1,0 +1,112 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/products">
+              <i class="fas fa-shopping-bag"></i> Products
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/cart">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/orders">
+              <i class="fas fa-box"></i> Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/customer/tickets">
+              <i class="fas fa-ticket-alt"></i> Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/chatbot">
+              <i class="fas fa-robot"></i> AI Assistant
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Support Tickets</h1>
+        <button class="btn btn-primary" (click)="showCreateForm = !showCreateForm">
+          <i class="fas fa-plus"></i> Create Ticket
+        </button>
+      </div>
+
+      <!-- Create Ticket Form -->
+      <div class="card mb-4" *ngIf="showCreateForm">
+        <div class="card-header">
+          <h5>Create New Ticket</h5>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="createTicket()">
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" class="form-control" id="subject" 
+                     [(ngModel)]="newTicket.subject" name="subject" required>
+            </div>
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" rows="4" 
+                        [(ngModel)]="newTicket.description" name="description" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary me-2">Create Ticket</button>
+            <button type="button" class="btn btn-secondary" (click)="showCreateForm = false">Cancel</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tickets List -->
+      <div *ngIf="!loading && tickets.length === 0 && !showCreateForm" class="text-center">
+        <p>No support tickets found</p>
+      </div>
+
+      <div *ngIf="!loading && tickets.length > 0">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Created Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let ticket of tickets">
+                <td>#{{ ticket.id }}</td>
+                <td>{{ ticket.subject }}</td>
+                <td>
+                  <span [class]="getStatusClass(ticket.status)">
+                    {{ ticket.status }}
+                  </span>
+                </td>
+                <td>{{ ticket.createdAt | date:'short' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="text-center" *ngIf="loading">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

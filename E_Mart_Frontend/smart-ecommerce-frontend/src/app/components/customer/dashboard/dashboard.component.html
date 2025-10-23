@@ -1,0 +1,75 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/customer">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/products">
+              <i class="fas fa-shopping-bag"></i> Products
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/cart">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/orders">
+              <i class="fas fa-box"></i> Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/tickets">
+              <i class="fas fa-ticket-alt"></i> Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/chatbot">
+              <i class="fas fa-robot"></i> AI Assistant
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Products</h1>
+      </div>
+
+      <div class="row" *ngIf="!loading">
+        <div class="col-md-4 mb-4" *ngFor="let product of products">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">{{ product.description }}</p>
+              <p class="card-text">
+                <strong>${{ product.price }}</strong>
+                <small class="text-muted"> - Stock: {{ product.stock }}</small>
+              </p>
+              <button 
+                class="btn btn-primary" 
+                (click)="addToCart(product.id!)"
+                [disabled]="product.stock === 0">
+                {{ product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center" *ngIf="loading">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

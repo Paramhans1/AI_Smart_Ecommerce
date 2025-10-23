@@ -1,0 +1,98 @@
+<div class="container-fluid">
+  <div class="row">
+    <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/customer/products">
+              <i class="fas fa-shopping-bag"></i> Products
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/cart">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/orders">
+              <i class="fas fa-box"></i> Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/tickets">
+              <i class="fas fa-ticket-alt"></i> Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/chatbot">
+              <i class="fas fa-robot"></i> AI Assistant
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Products</h1>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search products..." 
+                   [(ngModel)]="searchQuery" (keyup.enter)="searchProducts()">
+            <button class="btn btn-outline-secondary" type="button" (click)="searchProducts()">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <select class="form-select" [(ngModel)]="selectedCategory" (change)="filterByCategory()">
+            <option value="">All Categories</option>
+            <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-secondary w-100" (click)="loadProducts()">Reset</button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row" *ngIf="!loading">
+        <div class="col-md-4 mb-4" *ngFor="let product of filteredProducts">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{{ product.name }}</h5>
+              <p class="card-text">{{ product.description }}</p>
+              <p class="card-text">
+                <strong>${{ product.price }}</strong>
+                <small class="text-muted"> - Stock: {{ product.stock }}</small>
+              </p>
+              <span class="badge bg-secondary mb-2" *ngIf="product.category">{{ product.category }}</span>
+              <br>
+              <button 
+                class="btn btn-primary" 
+                (click)="addToCart(product.id!)"
+                [disabled]="product.stock === 0">
+                {{ product.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center" *ngIf="loading">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

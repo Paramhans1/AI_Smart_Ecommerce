@@ -1,0 +1,146 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h4>Multi-Channel Bot Manager</h4>
+        </div>
+        <div class="card-body">
+          
+          <!-- Bot Status -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h5>Bot Status</h5>
+                  <p class="mb-2">Current Status: <span [class]="'badge ' + (botStatus === 'Active' ? 'bg-success' : 'bg-warning')">{{botStatus}}</span></p>
+                  <button class="btn btn-primary btn-sm" (click)="checkBotStatus()" [disabled]="loading">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    Refresh Status
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card bg-light">
+                <div class="card-body">
+                  <h5>Bot Token</h5>
+                  <p class="mb-0">8452658262:AAF***</p>
+                  <small class="text-muted">Token configured in backend</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Webhook Configuration -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Webhook Configuration</h5>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label">Webhook URL</label>
+                    <input type="url" class="form-control" [(ngModel)]="webhookUrl" 
+                           placeholder="https://yourdomain.com/api/telegram/webhook">
+                    <small class="text-muted">Enter your public webhook URL for Telegram bot</small>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-success" (click)="setWebhook()" [disabled]="loading">
+                      <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                      Set Webhook
+                    </button>
+                    <button class="btn btn-info" (click)="getWebhookInfo()" [disabled]="loading">
+                      Get Info
+                    </button>
+                    <button class="btn btn-warning" (click)="deleteWebhook()" [disabled]="loading">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Test Message -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Test Bot</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label class="form-label">Chat ID</label>
+                        <input type="text" class="form-control" [(ngModel)]="testChatId" 
+                               placeholder="Enter Telegram chat ID">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label class="form-label">Test Message</label>
+                        <input type="text" class="form-control" [(ngModel)]="testMessage" 
+                               placeholder="Enter test message">
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" (click)="sendTestMessage()" [disabled]="loading">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    Send Test Message
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bot Commands -->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  <h5>Available Bot Commands</h5>
+                </div>
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-md-6">
+                      <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between">
+                          <code>/start</code>
+                          <span class="text-muted">Welcome message</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <code>/help</code>
+                          <span class="text-muted">Show available commands</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <code>/products</code>
+                          <span class="text-muted">View products</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="col-md-6">
+                      <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between">
+                          <code>/orders</code>
+                          <span class="text-muted">Check orders</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <code>/support</code>
+                          <span class="text-muted">Contact support</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

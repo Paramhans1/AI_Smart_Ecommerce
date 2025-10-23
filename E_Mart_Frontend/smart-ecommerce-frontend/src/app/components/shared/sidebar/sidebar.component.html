@@ -1,0 +1,77 @@
+<nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+  <div class="position-sticky pt-3">
+    <ul class="nav flex-column" *ngIf="userRole === 'ADMIN'">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin" [class.active]="currentRoute === '/admin'">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin/products" [class.active]="currentRoute === '/admin/products'">
+          <i class="fas fa-box"></i> Products
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin/support-agents" [class.active]="currentRoute === '/admin/support-agents'">
+          <i class="fas fa-users"></i> Support Agents
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin/analytics" [class.active]="currentRoute === '/admin/analytics'">
+          <i class="fas fa-chart-bar"></i> Analytics
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin/chatbot" [class.active]="currentRoute === '/admin/chatbot'">
+          <i class="fas fa-robot"></i> AI Assistant
+        </a>
+      </li>
+    </ul>
+
+    <ul class="nav flex-column" *ngIf="userRole === 'CUSTOMER'">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer" [class.active]="currentRoute === '/customer'">
+          <i class="fas fa-home"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer/products" [class.active]="currentRoute === '/customer/products'">
+          <i class="fas fa-shopping-bag"></i> Products
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer/cart" [class.active]="currentRoute === '/customer/cart'">
+          <i class="fas fa-shopping-cart"></i> Cart
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer/orders" [class.active]="currentRoute === '/customer/orders'">
+          <i class="fas fa-box"></i> Orders
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer/tickets" [class.active]="currentRoute === '/customer/tickets'">
+          <i class="fas fa-ticket-alt"></i> Support
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/customer/chatbot" [class.active]="currentRoute === '/customer/chatbot'">
+          <i class="fas fa-robot"></i> AI Assistant
+        </a>
+      </li>
+    </ul>
+
+    <ul class="nav flex-column" *ngIf="userRole === 'SUPPORT_AGENT'">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/support" [class.active]="currentRoute === '/support'">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/support/tickets" [class.active]="currentRoute === '/support/tickets'">
+          <i class="fas fa-ticket-alt"></i> All Tickets
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

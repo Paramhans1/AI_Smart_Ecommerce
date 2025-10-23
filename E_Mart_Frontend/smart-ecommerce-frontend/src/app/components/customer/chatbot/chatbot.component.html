@@ -1,0 +1,128 @@
+<div class="container-fluid">
+  <div class="row">
+    <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer">
+              <i class="fas fa-home"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/products">
+              <i class="fas fa-shopping-bag"></i> Products
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/cart">
+              <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/orders">
+              <i class="fas fa-box"></i> Orders
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customer/tickets">
+              <i class="fas fa-ticket-alt"></i> Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/customer/chatbot">
+              <i class="fas fa-robot"></i> AI Assistant
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+      <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">AI Assistant</h1>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-body">
+              <div class="chat-container mb-3">
+                <div *ngFor="let msg of messages" class="mb-3">
+                  <div class="alert alert-primary">
+                    <strong>You:</strong> {{ msg.message }}
+                  </div>
+                  <div class="alert alert-secondary">
+                    <strong>AI:</strong> {{ msg.response }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="currentMessage" 
+                       placeholder="Ask me anything..." (keyup.enter)="sendMessage()">
+                <button class="btn btn-outline-secondary" type="button" (click)="startVoiceInput()" 
+                        [disabled]="loading" [class.btn-danger]="isRecording">
+                  <i class="fas fa-microphone"></i>
+                  {{ isRecording ? 'Recording...' : 'Voice' }}
+                </button>
+                <button class="btn btn-primary" type="button" (click)="sendMessage()" 
+                        [disabled]="loading">
+                  {{ loading ? 'Sending...' : 'Send' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header">
+              <h6>Quick Commands</h6>
+            </div>
+            <div class="card-body">
+              <h6 class="text-muted mb-2">Products</h6>
+              <button class="btn btn-outline-primary btn-sm mb-1 w-100" 
+                      (click)="currentMessage = 'Show me all products'">
+                All Products
+              </button>
+              <button class="btn btn-outline-primary btn-sm mb-2 w-100" 
+                      (click)="currentMessage = 'Show product categories'">
+                Categories
+              </button>
+              
+              <h6 class="text-muted mb-2">Shopping</h6>
+              <button class="btn btn-outline-success btn-sm mb-1 w-100" 
+                      (click)="currentMessage = 'Show my cart'">
+                My Cart
+              </button>
+              <button class="btn btn-outline-success btn-sm mb-2 w-100" 
+                      (click)="currentMessage = 'Show my orders'">
+                My Orders
+              </button>
+              
+              <h6 class="text-muted mb-2">Support</h6>
+              <button class="btn btn-outline-warning btn-sm mb-1 w-100" 
+                      (click)="currentMessage = 'Show my tickets'">
+                My Tickets
+              </button>
+              <button class="btn btn-outline-warning btn-sm mb-1 w-100" 
+                      (click)="currentMessage = 'I want to create a support ticket'">
+                Create Ticket
+              </button>
+              <button class="btn btn-outline-secondary btn-sm mb-2 w-100" 
+                      (click)="fillTicketTemplate()">
+                Ticket Template
+              </button>
+              
+              <h6 class="text-muted mb-2">Help</h6>
+              <button class="btn btn-outline-info btn-sm mb-1 w-100" 
+                      (click)="currentMessage = 'What can you help me with?'">
+                Help Guide
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
